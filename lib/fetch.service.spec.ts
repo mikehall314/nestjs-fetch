@@ -4,7 +4,7 @@ import { FetchService } from './fetch.service';
 
 describe('FetchService', () => {
 	let service: FetchService;
-	let fetch: jest.SpyInstance;
+	let fetch: jest.SpyInstance<Promise<Response>, [Request]>;
 
 	beforeAll(async () => {
 		const app = await Test.createTestingModule({
@@ -88,6 +88,10 @@ describe('FetchService', () => {
 			await service.get('https://example.com/', {
 				headers: new Headers({ 'x-test': 'foobar' }),
 			});
+
+			if (fetch.mock.lastCall === undefined) {
+				throw new Error('expected fetch to have been called');
+			}
 
 			const [request] = fetch.mock.lastCall;
 			expect(request.headers.get('x-test')).toBe('foobar');

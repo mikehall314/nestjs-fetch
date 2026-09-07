@@ -9,7 +9,9 @@ export class FetchService {
 		private readonly defaults: FetchModuleOptions = {},
 	) {}
 
-	request(request: Request): Promise<Response> {
+	// We want an instance method here so we can stub in tests
+	// eslint-disable-next-line @typescript-eslint/class-methods-use-this -- see above
+	async request(request: Request): Promise<Response> {
 		return fetch(request);
 	}
 
@@ -21,17 +23,23 @@ export class FetchService {
 		return new Request(new URL(url, baseUrl), init);
 	}
 
-	get(url: URL | string, options: FetchModuleOptions = {}): Promise<Response> {
+	async get(
+		url: URL | string,
+		options: FetchModuleOptions = {},
+	): Promise<Response> {
 		const request = this.createRequest(url, { ...options, method: 'GET' });
 		return this.request(request);
 	}
 
-	head(url: URL | string, options: FetchModuleOptions = {}): Promise<Response> {
+	async head(
+		url: URL | string,
+		options: FetchModuleOptions = {},
+	): Promise<Response> {
 		const request = this.createRequest(url, { ...options, method: 'HEAD' });
 		return this.request(request);
 	}
 
-	delete(
+	async delete(
 		url: URL | string,
 		options: FetchModuleOptions = {},
 	): Promise<Response> {
@@ -39,7 +47,7 @@ export class FetchService {
 		return this.request(request);
 	}
 
-	patch(
+	async patch(
 		url: URL | string,
 		options: FetchModuleOptions = {},
 	): Promise<Response> {
@@ -47,12 +55,18 @@ export class FetchService {
 		return this.request(request);
 	}
 
-	put(url: URL | string, options: FetchModuleOptions = {}): Promise<Response> {
+	async put(
+		url: URL | string,
+		options: FetchModuleOptions = {},
+	): Promise<Response> {
 		const request = this.createRequest(url, { ...options, method: 'PUT' });
 		return this.request(request);
 	}
 
-	post(url: URL | string, options: FetchModuleOptions = {}): Promise<Response> {
+	async post(
+		url: URL | string,
+		options: FetchModuleOptions = {},
+	): Promise<Response> {
 		const request = this.createRequest(url, { ...options, method: 'POST' });
 		return this.request(request);
 	}
