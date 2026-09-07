@@ -4,6 +4,7 @@
 		"declaration": true,
 		"removeComments": true,
 		"noLib": false,
+		"strict": true,
 		"emitDecoratorMetadata": true,
 		"esModuleInterop": true,
 		"experimentalDecorators": true,
@@ -11,6 +12,8 @@
 		"sourceMap": false,
 		"outDir": "./dist",
 		"rootDir": "./lib",
-		"skipLibCheck": true
-	}
+		"skipLibCheck": true,
+		"types": ["node", "jest"]
+	},
+	"include": ["lib/**/*"]
 }

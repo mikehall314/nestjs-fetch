@@ -33,10 +33,10 @@ export class FetchModule {
 	static registerAsync(options: FetchModuleAsyncOptions): DynamicModule {
 		return {
 			module: FetchModule,
-			imports: [...(options.imports || [])],
+			imports: [...(options.imports ?? [])],
 			providers: [
 				...this.createAsyncProviders(options),
-				...(options.extraProviders || []),
+				...(options.extraProviders ?? []),
 			],
 		};
 	}
@@ -44,7 +44,7 @@ export class FetchModule {
 	private static createAsyncProviders(
 		options: FetchModuleAsyncOptions,
 	): Provider[] {
-		if (options.useExisting || options.useFactory) {
+		if (options.useClass === undefined) {
 			return [this.createAsyncOptionsProvider(options)];
 		}
 
@@ -60,19 +60,20 @@ export class FetchModule {
 	private static createAsyncOptionsProvider(
 		options: FetchModuleAsyncOptions,
 	): Provider {
-		if (options.useFactory) {
+		if (options.useFactory !== undefined) {
 			return {
 				provide: FETCH_MODULE_OPTIONS,
 				useFactory: options.useFactory,
-				inject: [...(options.inject || [])],
+				inject: [...(options.inject ?? [])],
 			};
 		}
 
 		return {
 			provide: FETCH_MODULE_OPTIONS,
-			useFactory: (factory: FetchModuleOptionsFactory) =>
-				factory.createFetchOptions(),
-			inject: [options.useExisting || options.useClass],
+			useFactory: async (factory: FetchModuleOptionsFactory) => {
+				return factory.createFetchOptions();
+			},
+			inject: [options.useExisting ?? options.useClass],
 		};
 	}
 }
