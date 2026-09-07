@@ -33,7 +33,9 @@ export type FetchModuleAsyncOptions = FetchModuleAsyncOptionsBase &
 		  }
 		| {
 				useFactory: (
-					...args: unknown[]
+					// Matches Nest's useFactory signature
+					// eslint-disable-next-line @typescript-eslint/no-explicit-any -- see above
+					...args: any[]
 				) => Promise<FetchModuleOptions> | FetchModuleOptions;
 				useExisting?: never;
 				useClass?: never;
