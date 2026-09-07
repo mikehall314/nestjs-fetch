@@ -21,14 +21,3 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - run: npm cit
-
-  test17:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Use Node.js 17 (fetch enabled)
-        uses: actions/setup-node@v4
-        with:
-          node-version: 17
-      - run: npm ci
-      - run: node --experimental-fetch node_modules/.bin/jest
