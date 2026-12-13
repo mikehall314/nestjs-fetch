@@ -1,10 +1,21 @@
 import { Test } from '@nestjs/testing';
-import { FETCH_MODULE_OPTIONS } from './fetch.constants';
-import { FetchService } from './fetch.service';
+import {
+	afterAll,
+	afterEach,
+	beforeAll,
+	beforeEach,
+	describe,
+	expect,
+	it,
+	type MockInstance,
+	vi,
+} from 'vitest';
+import { FETCH_MODULE_OPTIONS } from './fetch.constants.js';
+import { FetchService } from './fetch.service.js';
 
 describe('FetchService', () => {
 	let service: FetchService;
-	let fetch: jest.SpyInstance<Promise<Response>, [Request]>;
+	let fetch: MockInstance<FetchService['request']>;
 
 	beforeAll(async () => {
 		const app = await Test.createTestingModule({
@@ -18,14 +29,17 @@ describe('FetchService', () => {
 		}).compile();
 
 		service = app.get(FetchService);
-		fetch = jest.spyOn(service, 'request');
+		fetch = vi.spyOn(service, 'request');
 	});
 
-	beforeEach(() => fetch.mockResolvedValue(new Response('', { status: 200 })));
+	beforeEach(() => {
+		// Don't return the spy: Vitest would call it as a cleanup function
+		fetch.mockResolvedValue(new Response('', { status: 200 }));
+	});
 
-	afterEach(() => jest.resetAllMocks());
+	afterEach(() => vi.resetAllMocks());
 
-	afterAll(() => jest.restoreAllMocks());
+	afterAll(() => vi.restoreAllMocks());
 
 	describe('.get()', () => {
 		it('should use a GET request', async () => {

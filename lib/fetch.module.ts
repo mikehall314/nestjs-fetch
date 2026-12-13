@@ -1,11 +1,11 @@
 import { DynamicModule, Module, Provider } from '@nestjs/common';
-import { FETCH_MODULE_OPTIONS } from './fetch.constants';
-import { FetchService } from './fetch.service';
+import { FETCH_MODULE_OPTIONS } from './fetch.constants.js';
+import { FetchService } from './fetch.service.js';
 import type {
 	FetchModuleAsyncOptions,
 	FetchModuleOptions,
 	FetchModuleOptionsFactory,
-} from './fetch-module.interface';
+} from './fetch-module.interface.js';
 
 @Module({
 	providers: [

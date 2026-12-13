@@ -1,3 +1,3 @@
-export * from './fetch.module';
-export * from './fetch.service';
-export type * from './fetch-module.interface';
+export * from './fetch.module.js';
+export * from './fetch.service.js';
+export type * from './fetch-module.interface.js';

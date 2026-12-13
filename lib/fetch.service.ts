@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { FETCH_MODULE_OPTIONS } from './fetch.constants';
-import { FetchModuleOptions } from './fetch-module.interface';
+import { FETCH_MODULE_OPTIONS } from './fetch.constants.js';
+import { FetchModuleOptions } from './fetch-module.interface.js';
 
 @Injectable()
 export class FetchService {

@@ -124,9 +124,8 @@ export class AppModule {}
 
 ## Requirements
 
-- A version of Node with native `fetch()`; `>=17.5` with `fetch()` flagged on,
-  or `>=18.0` which has `fetch()` enabled by default.
-- NestJS >= 8.x
+- Node `>=22`.
+- NestJS 10.x to 12.x.
 
 ## License
 

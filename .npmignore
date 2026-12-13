@@ -6,3 +6,5 @@ prettier.config.js
 .github
 .husky
 eslint.config.mjs
+mise.toml
+vitest.config.ts

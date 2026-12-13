@@ -1,11 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { FETCH_MODULE_OPTIONS } from './fetch.constants';
-import { FetchModule } from './fetch.module';
+import { describe, expect, it } from 'vitest';
+import { FETCH_MODULE_OPTIONS } from './fetch.constants.js';
+import { FetchModule } from './fetch.module.js';
 import type {
 	FetchModuleOptions,
 	FetchModuleOptionsFactory,
-} from './fetch-module.interface';
+} from './fetch-module.interface.js';
 
 @Injectable()
 class OptionsFactory implements FetchModuleOptionsFactory {

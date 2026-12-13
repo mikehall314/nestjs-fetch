@@ -13,6 +13,7 @@ jobs:
     strategy:
       matrix:
         node-version: [22.x, 24.x, 26.x]
+        nest-version: [10, 11, 12]
 
     steps:
       - uses: actions/checkout@v4
@@ -20,4 +21,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      - run: npm cit
+      - run: npm ci
+      - name: Use NestJS ${{ matrix.nest-version }}
+        run: npm install --no-save @nestjs/common@${{ matrix.nest-version }} @nestjs/core@${{ matrix.nest-version }} @nestjs/testing@${{ matrix.nest-version }}
+      - run: npm run build
+      - run: npm test

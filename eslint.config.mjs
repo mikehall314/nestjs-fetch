@@ -1,5 +1,5 @@
 import love from 'eslint-config-love';
-import jest from 'eslint-plugin-jest';
+import vitest from '@vitest/eslint-plugin';
 
 export default [
 	{
@@ -49,9 +49,9 @@ export default [
 	},
 	{
 		files: ['**/*.spec.ts', '**/*.test.ts'],
-		...jest.configs['flat/recommended'],
+		...vitest.configs.recommended,
 		rules: {
-			...jest.configs['flat/recommended'].rules,
+			...vitest.configs.recommended.rules,
 			'@typescript-eslint/init-declarations': 'off',
 			'@typescript-eslint/no-magic-numbers': 'off',
 		},
